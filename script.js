@@ -23,6 +23,8 @@ class SimonGame {
         this.createAudioContext();
     }
 
+    
+
     createAudioContext() {
         this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
         this.frequencies = {
@@ -147,6 +149,7 @@ class SimonGame {
         gainNode.connect(this.audioContext.destination);
 
         oscillator.frequency.value = frequency;
+        
         oscillator.type = 'sine';
 
         gainNode.gain.setValueAtTime(0.3, now);
@@ -158,7 +161,7 @@ class SimonGame {
 
     updateDisplay() {
         this.levelElement.textContent = this.level;
-        this.scoreElement.textContent = this.score;
+         this.scoreElement.textContent = this.score;
     }
 }
 
